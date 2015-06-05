@@ -10,3 +10,8 @@ This wiki is temporarily to hold notes on development of the Ceph RadosGW S3 sta
 - [Yehuda's Obo tool](https://github.com/yehudasa/obo)
 
 # References
+
+- http://tracker.ceph.com/issues/4097
+- http://aws.amazon.com/about-aws/whats-new/2012/12/27/root-domain-support-on-amazon-s3-hosted-websites/
+- http://docs.aws.amazon.com/AmazonS3/latest/dev/HowDoIWebsiteConfiguration.html
+- https://github.com/s3tools/s3cmd/blob/master/S3/S3.py#L385

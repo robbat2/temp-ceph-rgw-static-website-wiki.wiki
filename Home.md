@@ -4,19 +4,20 @@ This wiki is temporarily to hold notes on development of the Ceph RadosGW S3 sta
 - implement errorpage
 - implement base redirect
 - implement redirect computation
-- Should we enforce the same website endpoints?
-  - How does real S3 behave for them when website mode is off?
-  - what is the actual point of them in real S3
-- Does real S3 enforce objects must-be-public?
-  - How should we enforce it if so?
-- CivetWeb only binds to IPv4, docs actually have an example of `port=[::]:80` that doesn't work
+- Q: Should we enforce the same website endpoints?
+  - Q: How does real S3 behave for them when website mode is off?
+  - Q: what is the actual point of them in real S3
+- CivetWeb only binds to IPv4, docs have an example of `port=[::]:80` that doesn't work
 
 # DONE
 - Existing documents explicitly requested should work
   - Done for public
 - ListBucket needs to be overridden to return the suffix document
 - trace op_get
-
+- Q: Does real S3 enforce objects must-be-public?
+  - Q: How should we enforce it if so?
+  - A: http://docs.aws.amazon.com/AmazonS3/latest/dev/WebsiteAccessPermissionsReqd.html
+  - A: it doesn't enforce it, and happily returns a 403 denied
 
 
 # Codebases

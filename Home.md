@@ -1,9 +1,10 @@
 This wiki is temporarily to hold notes on development of the Ceph RadosGW S3 static website code.
 
 # TODO
-- implement errorpage
 - implement base redirect
 - implement redirect computation
+- implement errorpage
+  - This is an interesting challenge, because we have to build a new GET request, when most of our state might be trashed already.
 - Q: Should we enforce the same website endpoints?
   - Q: How does real S3 behave for them when website mode is off?
   - Q: what is the actual point of them in real S3

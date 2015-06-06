@@ -3,6 +3,7 @@ This wiki is temporarily to hold notes on development of the Ceph RadosGW S3 sta
 # TODO
 - implement base redirect
 - implement redirect computation
+  - How should it be handled when multiple redirects get applied in succession? Compare with S3
 - implement errorpage
   - This is an interesting challenge, because we have to build a new GET request, when most of our state might be trashed already.
 - Q: Should we enforce the same website endpoints?

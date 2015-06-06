@@ -1,15 +1,20 @@
 This wiki is temporarily to hold notes on development of the Ceph RadosGW S3 static website code.
 
 # TODO
-- ListBucket needs to be overridden to return the suffix document
+- implement errorpage
+- implement base redirect
+- implement redirect computation
 - Should we enforce the same website endpoints?
   - How does real S3 behave for them when website mode is off?
   - what is the actual point of them in real S3
-- implement redirect computation
-- trace op_get
 - Does real S3 enforce objects must-be-public?
   - How should we enforce it if so?
 - CivetWeb only binds to IPv4, docs actually have an example of `port=[::]:80` that doesn't work
+
+# DONE
+- ListBucket needs to be overridden to return the suffix document
+- trace op_get
+
 
 
 # Codebases
@@ -23,6 +28,7 @@ This wiki is temporarily to hold notes on development of the Ceph RadosGW S3 sta
 
 # References
 
+- http://docs.aws.amazon.com/AmazonS3/latest/API/RESTBucketPUTwebsite.html 
 - http://tracker.ceph.com/issues/4097
 - http://aws.amazon.com/about-aws/whats-new/2012/12/27/root-domain-support-on-amazon-s3-hosted-websites/
 - http://docs.aws.amazon.com/AmazonS3/latest/dev/HowDoIWebsiteConfiguration.html

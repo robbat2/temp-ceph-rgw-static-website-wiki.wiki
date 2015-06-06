@@ -1,5 +1,8 @@
 This wiki is temporarily to hold notes on development of the Ceph RadosGW S3 static website code.
 
+# TODO
+- CivetWeb only binds to IPv4, docs actually have an example of `port=[::]:80` that doesn't work
+
 # Codebases
 
 - Ceph

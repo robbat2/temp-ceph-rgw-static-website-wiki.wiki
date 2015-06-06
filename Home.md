@@ -12,6 +12,8 @@ This wiki is temporarily to hold notes on development of the Ceph RadosGW S3 sta
 - CivetWeb only binds to IPv4, docs actually have an example of `port=[::]:80` that doesn't work
 
 # DONE
+- Existing documents explicitly requested should work
+  - Done for public
 - ListBucket needs to be overridden to return the suffix document
 - trace op_get
 

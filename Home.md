@@ -18,3 +18,7 @@ This wiki is temporarily to hold notes on development of the Ceph RadosGW S3 sta
 - http://aws.amazon.com/about-aws/whats-new/2012/12/27/root-domain-support-on-amazon-s3-hosted-websites/
 - http://docs.aws.amazon.com/AmazonS3/latest/dev/HowDoIWebsiteConfiguration.html
 - https://github.com/s3tools/s3cmd/blob/master/S3/S3.py#L385
+
+# Documentation notes
+
+- `mod_autoindex`: S3 explicitly does NOT support any functionality to automatically create an index for a bucket in website mode. http://docs.aws.amazon.com/AmazonS3/latest/dev/IndexDocumentSupport.html#IndexDocumentsandFolders

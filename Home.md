@@ -10,6 +10,7 @@ This wiki is temporarily to hold notes on development of the Ceph RadosGW S3 sta
   - Q: How does real S3 behave for them when website mode is off?
   - Q: what is the actual point of them in real S3
 - CivetWeb only binds to IPv4, docs have an example of `port=[::]:80` that doesn't work
+- Implement AWS-signature-V4
 
 # DONE
 - Existing documents explicitly requested should work

@@ -10,7 +10,7 @@ This wiki is temporarily to hold notes on development of the Ceph RadosGW S3 sta
   - Q: How does real S3 behave for them when website mode is off?
   - Q: what is the actual point of them in real S3
   - Two possible modes:
-    - Base decision on (bucket in website mode) && (DNS endpoint used): Don't support ANY authenticated actions or operations OTHER than GET+HEAD on objects (no esp bucket actions).
+    - Base decision on (bucket in website mode) && (DNS endpoint used): Don't support ANY authenticated actions or operations OTHER than GET+HEAD on objects (no esp bucket actions) [this is what Amazon does]
     - Base decision on (bucket in website mode) && (no auth headers)
 - CivetWeb only binds to IPv4, docs have an example of `port=[::]:80` that doesn't work
 - Implement AWS-signature-V4

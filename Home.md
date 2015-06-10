@@ -1,21 +1,23 @@
 This wiki is temporarily to hold notes on development of the Ceph RadosGW S3 static website code.
 
 # TODO
-- implement base redirect
 - implement redirect computation
+  - PARTIALLY DONE
   - How should it be handled when multiple redirects get applied in succession? Compare with S3
-- implement errorpage
+- implement errorpage (impacts redirection too)
   - This is an interesting challenge, because we have to build a new GET request, when most of our state might be trashed already.
+- CivetWeb only binds to IPv4, docs have an example of `port=[::]:80` that doesn't work
+- Implement AWS-signature-V4
+
+# DONE
 - Q: Should we enforce the same website endpoints?
   - Q: How does real S3 behave for them when website mode is off?
   - Q: what is the actual point of them in real S3
   - Two possible modes:
     - Base decision on (bucket in website mode) && (DNS endpoint used): Don't support ANY authenticated actions or operations OTHER than GET+HEAD on objects (no esp bucket actions) [this is what Amazon does]
     - Base decision on (bucket in website mode) && (no auth headers)
-- CivetWeb only binds to IPv4, docs have an example of `port=[::]:80` that doesn't work
-- Implement AWS-signature-V4
-
-# DONE
+  - A: both implemented now, with selection between them.
+- implement base redirect
 - Existing documents explicitly requested should work
   - Done for public
 - ListBucket needs to be overridden to return the suffix document

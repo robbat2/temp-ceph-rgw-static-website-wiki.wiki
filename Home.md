@@ -7,7 +7,7 @@ This wiki is temporarily to hold notes on development of the Ceph RadosGW S3 sta
 - implement errorpage (impacts redirection too)
   - This is an interesting challenge, because we have to build a new GET request, when most of our state might be trashed already.
 - CivetWeb only binds to IPv4, docs have an example of `port=[::]:80` that doesn't work
-- Implement AWS-signature-V4
+- Implement AWS-signature-V4 http://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-auth-using-authorization-header.html
 
 # DONE
 - Q: Should we enforce the same website endpoints?

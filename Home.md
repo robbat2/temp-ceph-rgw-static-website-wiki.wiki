@@ -2,12 +2,22 @@ This wiki is temporarily to hold notes on development of the Ceph RadosGW S3 sta
 
 # TODO
 - implement redirect computation
-  - PARTIALLY DONE
-  - How should it be handled when multiple redirects get applied in succession? Compare with S3
-- implement errorpage (impacts redirection too)
+  - Partially done
+  - DONE: Base string matching
+  - WIP: Error code matching
+  - Q: How should it be handled when multiple redirects get applied in succession?
+    - Need to compare with S3
+- implement errorpage
+  - Must fire AFTER redirection
   - This is an interesting challenge, because we have to build a new GET request, when most of our state might be trashed already.
+- HTML error pages
+  - Only when errorpage is not set, instead of XML errors
 - CivetWeb only binds to IPv4, docs have an example of `port=[::]:80` that doesn't work
 - Implement AWS-signature-V4 http://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-auth-using-authorization-header.html
+
+# FUTURE
+- Finalize RGWRegion design changes for handling different hostnames/endpoints per API
+  - Discussed with Yehuda already, need to finalize and formally propose on list
 
 # DONE
 - Q: Boto seems to fail at handling of complex RoutingRules

@@ -7,6 +7,12 @@ This wiki is temporarily to hold notes on development of the Ceph RadosGW S3 sta
   - WIP: Error code matching
   - Q: How should it be handled when multiple redirects get applied in succession?
     - Need to compare with S3
+  - Known bugs
+    - Path-style mode is losing the bucket:
+      - Redirect: prefix1 -> prefix2
+      - GET http://s3-website.DOMAIN/redirect2/prefix1
+      - Location: http://s3-website.DOMAIN/prefix2
+      - Should have been /redirect2/prefix2
 - implement errorpage
   - Must fire AFTER redirection
   - This is an interesting challenge, because we have to build a new GET request, when most of our state might be trashed already.

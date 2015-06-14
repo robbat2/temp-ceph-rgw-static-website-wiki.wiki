@@ -15,6 +15,13 @@ This wiki is temporarily to hold notes on development of the Ceph RadosGW S3 sta
 
 
 # FUTURE
+- Amazon's S3website endpoint exposes the existence of buckets
+  - returns 404 NoSuchBucket for non-authenticated requests to buckets that do not exist; 
+  - returns 404 NoSuchWebsiteConfiguration for authenticated requests to buckets that do exist, but don't have websiteconf
+  - returns 403 AccessDenied for buckets that exist, have websiteconf, but IndexDoc is missing or private
+  - This means that you can iterate to discover existing buckets very easily.
+  - For the moment, we rather return 403 AccessDenied for ALL of the above cases.
+  - Fixing this differently requires a user that can probe ANY buckets for existence, not just their own one.
 - Finalize RGWRegion design changes for handling different hostnames/endpoints per API
   - Discussed with Yehuda already, need to finalize and formally propose on list
 - CivetWeb only binds to IPv4, docs have an example of `port=[::]:80` that doesn't work

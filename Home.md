@@ -13,6 +13,7 @@ This wiki is temporarily to hold notes on development of the Ceph RadosGW S3 sta
       - GET http://s3-website.DOMAIN/redirect2/prefix1
       - Location: http://s3-website.DOMAIN/prefix2
       - Should have been /redirect2/prefix2
+      - AmazonS3 actually breaks on this too! Gives ">Code: WebsiteRedirect, Message: Request does not contain a bucket name."
 - implement errorpage
   - Must fire AFTER redirection
   - This is an interesting challenge, because we have to build a new GET request, when most of our state might be trashed already.

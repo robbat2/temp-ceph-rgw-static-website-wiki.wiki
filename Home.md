@@ -38,6 +38,7 @@ This wiki is temporarily to hold notes on development of the Ceph RadosGW S3 sta
 - Implement AWS-signature-V4 http://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-auth-using-authorization-header.html
 
 # DONE
+- Wrote Fuzzer testcases for website code
 - Q: Boto seems to fail at handling of complex RoutingRules
   - A: Boto actually fails to handle complex RoutingRule setups, and lead to weird output from the obo tool, per https://github.com/boto/boto/issues/3108
   - A: Fixed Boto https://github.com/boto/boto/pull/3224

@@ -17,9 +17,7 @@ This wiki is temporarily to hold notes on development of the Ceph RadosGW S3 sta
 - implement errorpage
   - Must fire AFTER redirection
   - This is an interesting challenge, because we have to build a new GET request, when most of our state might be trashed already.
-- HTML error pages
-  - Only when errorpage is not set, instead of XML errors
-
+- per-object redirect from  x-amz-website-redirect-location header
 
 # FUTURE
 - Amazon's S3website endpoint exposes the existence of buckets
@@ -38,6 +36,8 @@ This wiki is temporarily to hold notes on development of the Ceph RadosGW S3 sta
 - Implement AWS-signature-V4 http://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-auth-using-authorization-header.html
 
 # DONE
+- HTML error pages
+  - Only when errorpage is not set, instead of XML errors
 - Wrote Fuzzer testcases for website code
 - Q: Boto seems to fail at handling of complex RoutingRules
   - A: Boto actually fails to handle complex RoutingRule setups, and lead to weird output from the obo tool, per https://github.com/boto/boto/issues/3108

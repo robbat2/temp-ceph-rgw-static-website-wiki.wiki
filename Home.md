@@ -1,10 +1,24 @@
 This wiki is temporarily to hold notes on development of the Ceph RadosGW S3 static website code.
 
 # TODO
-- implement redirect computation
-  - Partially done
-  - DONE: Base string matching
-  - WIP: Error code matching
+- implement errorpage
+  - TEST: redirections: HttpRedirectCode, HttpErrorCodeReturnedEquals
+  - ErrorDocument:
+    - Needs connection to RADOS to fetch page
+    - Needs to disable the existing error formatter stuff to send this content
+- Redirect, part 2:
+  - per-object redirect from x-amz-website-redirect-location header
+- Tests
+  - DONE: Bucket tests with base IndexDoc + ErrorDoc
+  - Redirect_all tests
+  - Redirect rule tests
+  - refactoring tests to remove more duplication in setup/teardown, maybe Unittest.Testsuite?
+- Docs
+  - Admin
+  - User (maybe just say use boto? need to give more hints I think)
+
+# FUTURE
+- redirect computation questions:
   - Q: How should it be handled when multiple redirects get applied in succession?
     - Need to compare with S3
   - Known bugs
@@ -14,12 +28,6 @@ This wiki is temporarily to hold notes on development of the Ceph RadosGW S3 sta
       - Location: http://s3-website.DOMAIN/prefix2
       - Should have been /redirect2/prefix2
       - AmazonS3 actually breaks on this too! Gives ">Code: WebsiteRedirect, Message: Request does not contain a bucket name."
-- implement errorpage
-  - Must fire AFTER redirection
-  - This is an interesting challenge, because we have to build a new GET request, when most of our state might be trashed already.
-- per-object redirect from  x-amz-website-redirect-location header
-
-# FUTURE
 - Amazon's S3website endpoint exposes the existence of buckets
   - Requests for /
     - returns 404 NoSuchBucket for non-authenticated requests to buckets that do not exist; 
@@ -36,6 +44,13 @@ This wiki is temporarily to hold notes on development of the Ceph RadosGW S3 sta
 - Implement AWS-signature-V4 http://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-auth-using-authorization-header.html
 
 # DONE
+- implement errorpage
+  - DONE, but untested: redirections: HttpRedirectCode, HttpErrorCodeReturnedEquals
+  - DONE framework
+- implement redirect computation
+  - DONE pending questions.
+  - DONE: Base string matching
+  - DONE: Error code matching
 - HTML error pages
   - Only when errorpage is not set, instead of XML errors
 - Wrote Fuzzer testcases for website code

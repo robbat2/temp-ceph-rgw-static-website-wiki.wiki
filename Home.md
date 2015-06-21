@@ -19,10 +19,12 @@ This wiki is temporarily to hold notes on development of the Ceph RadosGW S3 sta
   - User (maybe just say use boto? need to give more hints I think)
 
 # FUTURE
+- Update S3 specs to describe the error conditions
+  - Having ErrorDoc configured, but marked private can give MULTIPLE errors in the HTML output; Eg `404 NoSuchKey`, `AccessDenied`, with an extra message `An Error Occurred While Attempting to Retrieve a Custom Error Document`
 - redirect computation questions:
   - Q: How should it be handled when multiple redirects get applied in succession?
     - Need to compare with S3
-  - Known bugs
+  - Known bugs  
     - Path-style mode is losing the bucket:
       - Redirect: prefix1 -> prefix2
       - GET http://s3-website.DOMAIN/redirect2/prefix1

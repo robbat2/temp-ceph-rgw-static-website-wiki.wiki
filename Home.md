@@ -9,6 +9,8 @@ This wiki is temporarily to hold notes on development of the Ceph RadosGW S3 sta
 - Redirect, part 2:
   - per-object redirect from x-amz-website-redirect-location header
   - Per AmazonS3, RoutingRules take precedence x-amz-website-redirect-location 
+- Redirect, part N:
+  - HttpRedirectCode in RoutingRules gives a self-contradictory error of `The provided HTTP redirect code (314) is not valid. Valid codes are 3XX except 300.`
 - Tests
   - DONE: Bucket tests with base IndexDoc + ErrorDoc
   - Redirect_all tests

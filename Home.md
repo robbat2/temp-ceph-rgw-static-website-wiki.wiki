@@ -16,9 +16,10 @@ This wiki is temporarily to hold notes on development of the Ceph RadosGW S3 sta
   - Ditto Protocol is only `http` or `https`
 - Tests
   - DONE: Bucket tests with base IndexDoc + ErrorDoc
-  - Redirect_all tests
-  - Redirect rule tests
+  - DONE: Redirect_all tests
+  - DONE: Redirect rule tests
   - refactoring tests to remove more duplication in setup/teardown, maybe Unittest.Testsuite?
+  - Testing against AmazonS3 shows that changing WebsiteConfiguration can take 10+ seconds to propogate
 - Docs
   - Admin
   - User (maybe just say use boto? need to give more hints I think)

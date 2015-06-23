@@ -12,6 +12,8 @@ This wiki is temporarily to hold notes on development of the Ceph RadosGW S3 sta
 - Redirect, part N:
   - HttpRedirectCode in RoutingRules gives a self-contradictory error of `The provided HTTP redirect code (314) is not valid. Valid codes are 3XX except 300.`
   - The ONLY codes actually accepted are: 301 302 303 304 305 307 308
+  - We should validate that input to match Amazon
+  - Ditto Protocol is only `http` or `https`
 - Tests
   - DONE: Bucket tests with base IndexDoc + ErrorDoc
   - Redirect_all tests

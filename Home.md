@@ -24,6 +24,8 @@ This wiki is temporarily to hold notes on development of the Ceph RadosGW S3 sta
 # FUTURE
 - Update S3 specs to describe the error conditions
   - Having ErrorDoc configured, but marked private can give MULTIPLE errors in the HTML output; Eg `404 NoSuchKey`, `AccessDenied`, with an extra message `An Error Occurred While Attempting to Retrieve a Custom Error Document`
+  - RoutingRule.Protocol must be `http` or `https`
+  - RoutingRule.HttpRedirectCode must be one of: 301, 302, 303, 304, 305, 307, 308
 - redirect computation questions:
   - Q: How should it be handled when multiple redirects get applied in succession?
     - Need to compare with S3
